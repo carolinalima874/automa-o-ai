@@ -4,21 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estudo de Caso | Automação de WhatsApp</title>
-    
+
+    <!-- Importando as fontes do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* Estilos específicos para a página do projeto */
+        /* Configurações Globais */
+        :root {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --primary-color: #6a0dad; /* Roxo principal */
+            --secondary-color: #b057da; /* Roxo secundário/claro */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            /* Fundo com um degradê sutil para o efeito fosco */
+            font-family: 'Lato', sans-serif;
             background: linear-gradient(45deg, #1a1a1a, #0d0d0d);
             background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
         }
 
         .project-details {
             max-width: 900px;
             margin: 4rem auto;
             padding: 2.5rem;
-            
-            /* Efeito de Vidro Fosco (Frosted Glass) */
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(8px);
             border-radius: 20px;
@@ -26,7 +47,7 @@
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
 
-        .project-details h1 {
+        h1 {
             text-align: center;
             font-size: 3rem;
             margin-bottom: 1rem;
@@ -34,8 +55,8 @@
             opacity: 0;
             animation: fadeInUp 1s forwards 0.2s;
         }
-        
-        .project-details h2 {
+
+        h2 {
             font-size: 2rem;
             margin-top: 2rem;
             margin-bottom: 1rem;
@@ -46,7 +67,27 @@
             animation: fadeInUp 1s forwards 0.4s;
         }
 
-        .project-details p, .project-details ul, .project-details li {
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        h3:hover {
+            color: var(--primary-color);
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #ffffff;
+        }
+
+        p, ul, li, table {
             font-size: 1.1rem;
             line-height: 1.8;
             margin-bottom: 1rem;
@@ -55,25 +96,26 @@
             animation: fadeIn 1s forwards 0.6s;
         }
 
-        /* Estilo para termos técnicos */
         .code-term {
             background-color: #2b2b2b;
             padding: 0.2rem 0.4rem;
             border-radius: 5px;
             font-family: 'Poppins', monospace;
             font-weight: 600;
+            color: #ffffff;
         }
 
-        /* Estilo para listas */
-        .project-details ul {
+        ul {
             padding-left: 2rem;
             list-style: none;
         }
-        .project-details ul li {
+
+        ul li {
             position: relative;
             padding-left: 1.5rem;
         }
-        .project-details ul li::before {
+
+        ul li::before {
             content: '>';
             color: var(--secondary-color);
             font-weight: bold;
@@ -81,7 +123,32 @@
             left: 0;
             top: 0;
         }
-        
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.8s;
+        }
+
+        th, td {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: rgba(176, 87, 218, 0.2);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        td {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
         .project-image-container {
             text-align: center;
             margin: 2rem 0;
@@ -106,78 +173,52 @@
             opacity: 0;
             animation: fadeIn 1s forwards 1.2s;
         }
-        
+
         .back-to-home:hover {
             color: var(--primary-color);
         }
-        
-        /* Definição das Animações */
+
+        .hidden-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+            padding-left: 1rem;
+            border-left: 3px solid var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+
+        .hidden-details.show {
+            max-height: 4000px;
+        }
+
+        /* Animações */
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        
+
         @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
-        /* Importando as fontes do Google Fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
-        
-        /* Configurações Globais */
-        :root {
-            --bg-color: #1a1a1a;
-            --text-color: #e0e0e0;
-            --primary-color: #6a0dad; 
-            --secondary-color: #b057da;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Lato', sans-serif;
-            background: linear-gradient(45deg, #1a1a1a, #0d0d0d);
-            background-attachment: fixed;
-            color: var(--text-color);
-            line-height: 1.6;
-            scroll-behavior: smooth;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Poppins', sans-serif;
+        /* Adicionando animation-fill-mode: forwards para todos os elementos animados */
+        h1, h2, h3, h4, p, ul, table, .project-image-container, .back-to-home {
+            animation-fill-mode: forwards;
         }
     </style>
 </head>
 <body>
 
-
-        
-        <section class="project-details">
-        <a href="https://carolinalima874.github.io/meu-portifolio/" class="back-to-home">&larr; Voltar para o Portfólio</a>
-
-        <h1>Sistema de Atendimento Inteligente e Automação de Vendas</h1>
+<section class="project-details">
+    <a href="https://carolinalima874.github.io/meu-portifolio/" class="back-to-home">&larr; Voltar para o Portfólio</a>
+    
+        <h1>Sistema de Atendimento Inteligente e Automação de Vendas</h1>
         
         <h2>O Desafio</h2>
         <p>Criar um sistema automatizado para o WhatsApp que otimizasse o atendimento ao cliente, gerasse leads e auxiliasse no processo de vendas 24 horas por dia, 7 dias por semana. O projeto buscava transformar a comunicação passiva em uma ferramenta estratégica para conversão de vendas.</p>
@@ -216,8 +257,196 @@
                 
         <h2>Projeto 2: Arquitetura Avançada de Vendas e Atendimento (Agente de Negócios)</h2>
         <p>Este fluxo representa um sistema robusto de Sales Development Representative (SDR) implementado no WhatsApp, focado na qualificação de leads, gerenciamento de conversas e transição controlada entre Inteligência Artificial e operadores humanos. A arquitetura é construída para resiliência e escala, suportando interações multimídia e mantendo a continuidade do contexto ao longo de longos períodos de interação. O cerne da solução reside na coordenação entre memória de chat, processamento avançado de linguagem e um sistema de roteamento dinâmico.</p>
+        
+        <h3>Para que Serve?</h3>
+        <ul>
+            <li>**Atendimento Automatizado e Multimodal:** Responde a consultas de clientes 24/7 via WhatsApp, sendo capaz de processar mensagens de texto, áudio (voz) e imagem.</li>
+            <li>**Respostas Baseadas em Documentos (RAG):** Garante que o agente não "alucine", buscando as respostas em documentos e planilhas de treinamento fornecidas.</li>
+            <li>**Gestão de Conversa:** Mantém o histórico (memória) da conversa para que a IA possa entender o contexto de mensagens anteriores.</li>
+            <li>**Treinamento Simplificado:** Possui rotinas automáticas e manuais para atualizar a base de conhecimento (RAG).</li>
+        </ul>
 
-        <div class="project-image-container" data-animation-target>
+        <h4>Componentes Principais (Tecnologias)</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tecnologia</th>
+                    <th>Função no Fluxo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>n8n</td>
+                    <td>Orquestrador principal do fluxo de trabalho.</td>
+                </tr>
+                <tr>
+                    <td>Google Gemini/PaLM</td>
+                    <td>Modelos de Linguagem para processamento de linguagem natural, análise de imagens, transcrição de áudio e geração de embeddings.</td>
+                </tr>
+                <tr>
+                    <td>RAG (LangChain + Supabase)</td>
+                    <td>Mecanismo que busca informações em documentos antes de gerar a resposta.</td>
+                </tr>
+                <tr>
+                    <td>Webhook Evolution API</td>
+                    <td>Conexão de entrada e saída com o WhatsApp.</td>
+                </tr>
+                <tr>
+                    <td>Postgres/Supabase</td>
+                    <td>Armazenamento persistente de histórico de conversas, dados de clientes e documentos vetorizados.</td>
+                </tr>
+                <tr>
+                    <td>Redis</td>
+                    <td>Memória de curto prazo (cache) da conversa para contexto imediato.</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3 onclick="toggleDetails('details-multimodal-rag')">Detalhes Técnicos do Sistema Multimodal (RAG) (Clique para expandir)</h3>
+        <div id="details-multimodal-rag" class="hidden-details">
+            <br>
+            <h4>2. Rota de Mensagens Multimodais (Leitura, Áudio e Imagem)</h4>
+            <p>O template trata cada tipo de mensagem de forma diferente, garantindo que o conteúdo seja convertido em texto antes de chegar ao Agente de IA.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Mídia</th>
+                        <th>Componentes Chave</th>
+                        <th>Fluxo de Funcionamento</th>
+                        <th>Para que serve?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Texto</td>
+                        <td><span class="code-term">Switch1</span>, <span class="code-term">Text Memory1</span></td>
+                        <td>Recebe mensagens de texto (<span class="code-term">extendedTextMessage</span> ou <span class="code-term">conversation</span>) e as armazena no Redis para a memória de curto prazo.</td>
+                        <td>É o canal principal. O texto é guardado para compor o contexto completo da mensagem a ser enviada à IA.</td>
+                    </tr>
+                    <tr>
+                        <td>Ouvir Áudio</td>
+                        <td><span class="code-term">Convert to File</span>, <span class="code-term">Transcribe a recording (Gemini)</span></td>
+                        <td>1. Converte o Base64 do áudio em arquivo OGG. 2. O nó <span class="code-term">Transcribe a recording</span> (utilizando o Google Gemini) transcreve o áudio em texto. 3. O texto transcrito é salvo no Redis.</td>
+                        <td>Permite que o agente interaja com mensagens de voz. A transcrição via Gemini transforma o áudio no equivalente em texto para a conversa.</td>
+                    </tr>
+                    <tr>
+                        <td>Entender Imagens</td>
+                        <td><span class="code-term">Convert to File1</span>, <span class="code-term">Analyze an image (Gemini)</span></td>
+                        <td>1. Converte o Base64 da imagem em arquivo binário. 2. O nó <span class="code-term">Analyze an image</span> (utilizando o Google Gemini) analisa a imagem, gerando uma descrição textual ou extraindo texto via OCR. 3. O texto gerado (análise) é combinado com a legenda (se houver) e salvo no Redis.</td>
+                        <td>Habilita o agente a "ver" e interpretar imagens. A análise multimodal do Gemini é crucial para descrever o conteúdo, permitindo que a IA responda a consultas visuais.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Funcionamento da Parte RAG</h4>
+            <p>O RAG é o mecanismo que garante respostas factuais.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componente RAG</th>
+                        <th>Modelo Utilizado</th>
+                        <th>Funcionamento Detalhado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gerar Embeddings</td>
+                        <td>Embeddings Google Gemini</td>
+                        <td>Converte o texto da base de conhecimento (documentos, planilhas) em vetores numéricos (embeddings). Esses vetores são armazenados no Supabase.</td>
+                    </tr>
+                    <tr>
+                        <td>Mecanismo de Busca</td>
+                        <td><span class="code-term">buscar\_documentos (Tool)</span></td>
+                        <td>Quando uma pergunta chega, a Tool: 1. Converte a pergunta do usuário em um vetor (usando o Gemini). 2. Procura por vetores semelhantes na <span class="code-term">Vector Store</span> do Supabase. 3. Retorna o conteúdo do documento mais similar encontrado.</td>
+                    </tr>
+                    <tr>
+                        <td>Agente RAG</td>
+                        <td><span class="code-term">Agente Rag (LangChain)</span></td>
+                        <td>É um agente que só pode usar a tool <span class="code-term">buscar\_documentos</span>. Sua função é estritamente verificar se a resposta existe na base de conhecimento. Se existir, ele repassa o conteúdo para o agente principal (Atendente).</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>O Ciclo RAG-IA: O resultado do RAG (o conteúdo encontrado) é injetado no prompt do Agente principal (Atendente), que então o utiliza como instrução primária para formular a resposta ao cliente, garantindo a fidelidade à base de conhecimento.</p>
+
+            <h4>3. Fluxo Principal de Atendimento e Gestão de Contexto</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componente</th>
+                        <th>Tipo</th>
+                        <th>Função Específica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mensagem Completa</td>
+                        <td><span class="code-term">Code (n8n)</span></td>
+                        <td>**Montagem do Prompt:** Junta o conteúdo da mensagem atual (texto, transcrição de áudio, análise de imagem) com o histórico de mensagens salvas no Redis, criando o <span class="code-term">mensagem\_completa</span> (o prompt final) para a IA.</td>
+                    </tr>
+                    <tr>
+                        <td>Atendente</td>
+                        <td><span class="code-term">Agente (LangChain) + Gemini Chat Model + Postgres Chat Memory</span></td>
+                        <td>**Geração de Resposta:** Recebe o resultado do RAG e o histórico completo do cliente (do Postgres). Sua função é formular a resposta final, usando o RAG como prioridade e o histórico para manter a coerência.</td>
+                    </tr>
+                    <tr>
+                        <td>Parser Chain</td>
+                        <td><span class="code-term">Chain (LangChain) + Gemini Chat Model3</span></td>
+                        <td>**Formatação:** Recebe a resposta final e a formata em um array de JSONs, aplicando regras de formatação exigidas pelo WhatsApp (negrito, links, limite de caracteres por mensagem).</td>
+                    </tr>
+                    <tr>
+                        <td>Evolution API</td>
+                        <td>Nó de Integração</td>
+                        <td>Envia a resposta final (dividida e formatada) ao cliente via WhatsApp.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Funcionalidades de Dados e Histórico</h4>
+            <ul>
+                <li>**Memória de Longo Prazo (Postgres/Supabase):** O histórico completo de todas as conversas é salvo na tabela <span class="code-term">chat\_messages</span>. É usado pelo Atendente para manter o contexto entre sessões.</li>
+                <li>**Memória de Curto Prazo (Redis):** Usada para agrupar mensagens rápidas. Se o cliente enviar uma mensagem logo após a anterior (dentro de um limite de tempo - e.g., 40 segundos), o nó <span class="code-term">Wait3</span> garante que as mensagens sejam agrupadas e processadas juntas, como uma única interação.</li>
+            </ul>
+
+            <h4>4. Rotina de Treinamento e Base de Conhecimento</h4>
+            <p>Esta rotina garante que o Agente RAG esteja sempre atualizado.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componente</th>
+                        <th>Tipo</th>
+                        <th>Função</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rotina Automática</td>
+                        <td><span class="code-term">Schedule Trigger</span></td>
+                        <td>Executada em horários agendados (e.g., diário) para limpar a base de conhecimento e recarregá-la.</td>
+                    </tr>
+                    <tr>
+                        <td>Recarga de Documentos</td>
+                        <td><span class="code-term">Google Drive</span>, <span class="code-term">Download File1</span></td>
+                        <td>Baixa todos os arquivos de uma pasta de treinamento específica no Google Drive (PDFs, Excel, Docs, etc.).</td>
+                    </tr>
+                    <tr>
+                        <td>Extração de Conteúdo</td>
+                        <td><span class="code-term">Extract PDF Text</span>, <span class="code-term">Extract from Excel</span></td>
+                        <td>Roteia cada tipo de arquivo para o extrator correto, transformando o conteúdo binário em texto limpo.</td>
+                    </tr>
+                    <tr>
+                        <td>Atualização da Vector Store</td>
+                        <td><span class="code-term">Insert into Supabase Vectorstore1</span></td>
+                        <td>Pega o texto limpo, converte-o em vetores (embeddings) usando o Gemini e insere-os na tabela <span class="code-term">documents</span> do Supabase, tornando o novo conhecimento disponível.</td>
+                    </tr>
+                    <tr>
+                        <td>Treinamento Manual</td>
+                        <td><span class="code-term">Agente Treinamento RAG</span></td>
+                        <td>É acionado por um comando específico (<span class="code-term">TreinoIA1212:</span>). Permite que o usuário peça ao agente para adicionar ou corrigir informações em uma planilha de FAQ separada, oferecendo um canal direto para ajustes finos da base de conhecimento.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+                <div class="project-image-container" data-animation-target>
             <img src="agente de negocio.png" alt="Fluxo de Automação de Agente de Negócios no n8n">
             <p><i>Visão da arquitetura de roteamento de agentes, persistência de dados e o protocolo Human-in-the-Loop.</i></p>
         </div>
@@ -229,6 +458,7 @@
             <p>2. **Roteamento de Agentes e Classificação Dinâmica:** Um agente de IA dedicado (<span class="code-term">Gerente Setor</span>) é encarregado de analisar a `mensagem_completa` e classificar a intenção do cliente, atualizando o campo `setor` no **Supabase** via uma ferramenta integrada. Essa classificação determina o roteamento subsequente para agentes especializados em tarefas de vendas (e.g., <span class="code-term">Gabriela</span>, <span class="code-term">Amanda</span>).</p>
             <p>3. **Protocolo de Intervenção Humana (Human-in-the-Loop):** O sistema incorpora um mecanismo robusto para transição entre IA e operador. Comandos específicos (ex: "221701" no <span class="code-term">Switch2</span>) acionam a **Pausa da IA** (<span class="code-term">atendimento\_ia</span> = 'pause'). A **Reativação** é iniciada por uma palavra-chave de finalização ("Atendimento finalizado") e controlada por um temporizador (<span class="code-term">Espera para reativar a IA</span>), garantindo que o atendimento humano seja concluído antes que o controle seja devolvido à máquina.</p>
             <p>4. **Otimização da Experiência de Saída (UX):** O <span class="code-term">Parser Chain</span> usa o Google Gemini (<span class="code-term">Google Gemini Chat Model2</span>) para processar a resposta da IA. O nó quebra o texto em mensagens curtas (300-500 caracteres), com a formatação nativa correta do WhatsApp, e o <span class="code-term">Loop Over Items3</span> envia cada segmento com um atraso de 1 segundo, imitando a cadência de digitação humana.</p>
+
         </div>
 
 
@@ -253,8 +483,26 @@
         </div>
         
             </section>
-        
-    </section>
+        
+    </section>
+
+    <script>
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            // Verifica se o elemento está sendo exibido
+            const isShowing = element.classList.contains('show');
+
+            // Itera sobre todos os elementos 'hidden-details' e os fecha
+            document.querySelectorAll('.hidden-details').forEach(detail => {
+                detail.classList.remove('show');
+            });
+
+            // Se o elemento não estava sendo exibido, abre-o
+            if (!isShowing) {
+                element.classList.add('show');
+            }
+        }
+    </script>
 
 </body>
 </html>
